@@ -1,0 +1,13 @@
+# Health checks
+
+curl http://localhost:8000
+curl http://localhost:8000/health
+
+# Test predictions
+
+curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{"time_val": 100.5, "amount": 250.0, "prediction": 0, "probability": 0.15}'
+curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{"time_val": 500.5, "amount": 2000.0, "prediction": 1, "probability": 0.85}'
+
+# Database check
+
+mysql -u root -p -e "USE fraud_detection_db; SELECT * FROM transactions;"
